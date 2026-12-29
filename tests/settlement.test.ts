@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { calculateSettlement } from "../lib/settlement.ts";
-import type { Expense, Member } from "../lib/settlement.ts";
+import { calculateSettlement } from "../src/entities/meeting/index.ts";
+import type { Expense, Member } from "../src/entities/meeting/index.ts";
 
 const members: Member[] = Array.from({ length: 7 }, (_, i) => ({ id: String(i), name: String(i) }));
 const all = members.map((m) => m.id);

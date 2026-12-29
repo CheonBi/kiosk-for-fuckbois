@@ -67,3 +67,24 @@ npm run check       # 포맷 + 린트 + 타입 검사 + 테스트
 ```
 
 VS Code 쓰면 추천 확장 설치하고 저장하면 됨.
+
+## 폴더 구조
+
+한 파일에 다 때려 넣지 말고 FSD로 쪼갬.
+
+```text
+app/                  # Next.js 라우팅
+src/
+  _app/               # 전역 스타일
+  _pages/settlement/  # 정산 화면 조립, 화면 공통 상태
+  widgets/            # 입력 영역, 요약, 개인별 정산, 송금 결과
+  features/           # 참여자/지출 관리, 절사 설정, 복사, 완료 체크
+  entities/meeting/   # 모임 모델, 정산 알고리즘, 로컬 저장소
+  shared/             # 공통 UI와 유틸리티
+```
+
+Next.js 라우팅 폴더와 충돌하지 않도록 FSD의 app, pages는 각각 `_app`, `_pages`로 둠.
+
+각 슬라이스의 `ui`는 화면, `model`은 상태와 도메인 동작, `lib`는 계산/유틸리티. 필요한 것만 `index.ts`로 공개함.
+
+상위 레이어에서 하위 레이어로만 의존하고, 같은 레이어의 다른 슬라이스는 직접 참조하지 않음(App/Shared 제외). `npm run lint:architecture`로 확인 가능.

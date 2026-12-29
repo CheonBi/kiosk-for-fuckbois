@@ -1,13 +1,6 @@
-import { calculateSettlement } from "./settlement.ts";
-import type { Member, Expense, Rounding } from "./settlement.ts";
-
-export type Meeting = {
-  title: string;
-  members: Member[];
-  expenses: Expense[];
-  unit: Rounding;
-  demo: boolean;
-};
+import { calculateSettlement } from "../lib/calculate-settlement.ts";
+import { sampleMeeting } from "./meeting-factory.ts";
+import type { Member, Expense, Meeting } from "./types.ts";
 
 type Snapshot = {
   meeting: Meeting;
@@ -20,31 +13,6 @@ type Snapshot = {
 type StorageAdapter = Pick<Storage, "getItem" | "setItem">;
 const STORAGE_KEY = "dutch-settlement-v1";
 const LOAD_ERROR = "이전 저장 데이터를 불러오지 못했습니다. 새로 시작합니다.";
-
-export const sampleMeeting = (): Meeting => ({
-  title: "친구들과 저녁 모임",
-  demo: true,
-  unit: 10,
-  members: [
-    { id: "a", name: "가람" },
-    { id: "b", name: "나래" },
-    { id: "c", name: "다온" },
-    { id: "d", name: "라온" },
-  ],
-  expenses: [
-    { id: "e1", title: "저녁 식사", amount: 83000, payer: "a", participants: ["a", "b", "c", "d"] },
-    { id: "e2", title: "카페", amount: 24500, payer: "b", participants: ["a", "b", "c", "d"] },
-    { id: "e3", title: "노래방", amount: 21000, payer: "c", participants: ["a", "b", "c"] },
-  ],
-});
-
-export const emptyMeeting = (): Meeting => ({
-  title: "새 모임",
-  members: [],
-  expenses: [],
-  unit: 10,
-  demo: false,
-});
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;

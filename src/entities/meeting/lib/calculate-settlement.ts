@@ -1,17 +1,19 @@
-export type Member = { id: string; name: string };
-export type Expense = {
-  id: string;
-  title: string;
-  amount: number;
-  payer: string;
-  participants: string[];
-};
-export type Rounding = 1 | 10 | 100 | 1000;
-export type Balance = { id: string; paid: number; owed: number; net: number };
-export type Transfer = { from: string; to: string; amount: number };
+import type {
+  Balance,
+  Expense,
+  Member,
+  Rounding,
+  SettlementResult,
+  Transfer,
+} from "../model/types.ts";
+
 export const EXACT_LIMIT = 16;
 
-export function calculateSettlement(members: Member[], expenses: Expense[], unit: Rounding = 1) {
+export function calculateSettlement(
+  members: Member[],
+  expenses: Expense[],
+  unit: Rounding = 1,
+): SettlementResult {
   if (![1, 10, 100, 1000].includes(unit)) throw new Error("잘못된 절사 단위입니다.");
   const map = new Map<string, Balance>(
     members.map((m) => [m.id, { id: m.id, paid: 0, owed: 0, net: 0 }]),
@@ -35,7 +37,7 @@ export function calculateSettlement(members: Member[], expenses: Expense[], unit
     total += e.amount;
     if (!Number.isSafeInteger(total)) throw new Error("총 금액이 너무 큽니다.");
     payer.paid += e.amount;
-    const share = Math.floor(e.amount / participants.length / unit) * unit;
+    const share = getExpenseShare(e.amount, participants.length, unit);
     const remainder = e.amount - share * participants.length;
     for (const id of participants) {
       map.get(id)!.owed += share;
@@ -106,4 +108,8 @@ function settleGroup(items: Balance[]): Transfer[] {
     if (!creditor.amount) credits.shift();
   }
   return result;
+}
+
+export function getExpenseShare(amount: number, participantCount: number, unit: Rounding) {
+  return Math.floor(amount / participantCount / unit) * unit;
 }
