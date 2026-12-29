@@ -37,7 +37,7 @@ DB 없음. 로그인 없음. 서버에 정산 내역 안 올림. LocalStorage에
 
 ## 실행
 
-Node.js 22 이상 권장.
+Node.js 22.13 이상 또는 24 LTS 권장.
 
 ```bash
 npm ci
@@ -52,6 +52,18 @@ npm run build
 ```
 
 정적 빌드 결과는 `out/`에 떨어짐.
-
 npm 말고 yarn이나 pnpm으로 바꾸면서 공부겸 해볼까 생각중  
 DB 붙인다면 Supabase하거나 vercel 내부에 DB 컨테이너 하나 띄울 수 있으면 거기다가 할듯?
+
+## 코드 정리
+
+코드 찍찍 싸는 건 좋은데 읽을 수는 있어야지.
+
+```bash
+npm run format      # Prettier로 정리
+npm run lint        # ESLint 검사
+npm run lint:fix    # 수정 가능한 건 알아서 고침
+npm run check       # 포맷 + 린트 + 타입 검사 + 테스트
+```
+
+VS Code 쓰면 추천 확장 설치하고 저장하면 됨.
