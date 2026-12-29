@@ -33,7 +33,7 @@ Next.js, React, TypeScript.
 
 DB 없음. 로그인 없음. 서버에 정산 내역 안 올림. LocalStorage에 저장함.
 
-지금 이거에 DB까지 필요한가 싶었음.
+지금 이거에 DB까지 필요한가 싶음
 
 ## 실행
 
@@ -57,7 +57,7 @@ DB 붙인다면 Supabase하거나 vercel 내부에 DB 컨테이너 하나 띄울
 
 ## 코드 정리
 
-코드 찍찍 싸는 건 좋은데 읽을 수는 있어야지.
+codex -> 코드 찍찍싸니까 한줄로 적어버리는 기특한 놈임
 
 ```bash
 npm run format      # Prettier로 정리
@@ -70,7 +70,7 @@ VS Code 쓰면 추천 확장 설치하고 저장하면 됨.
 
 ## 폴더 구조
 
-한 파일에 다 때려 넣지 말고 FSD로 쪼갬.
+한 파일에 다 때려 넣지 말고 FSD로
 
 ```text
 app/                  # Next.js 라우팅
@@ -83,8 +83,9 @@ src/
   shared/             # 공통 UI와 유틸리티
 ```
 
-Next.js 라우팅 폴더와 충돌하지 않도록 FSD의 app, pages는 각각 `_app`, `_pages`로 둠.
+Next.js 라우팅 폴더와 충돌하지 않도록 FSD의 app, pages는 각각 `_app`, `_pages`
 
-각 슬라이스의 `ui`는 화면, `model`은 상태와 도메인 동작, `lib`는 계산/유틸리티. 필요한 것만 `index.ts`로 공개함.
+각 슬라이스의 `ui`는 화면, `model`은 상태와 도메인 동작, `lib`는 계산/유틸리티. 필요한 것만 `index.ts`로 공개(export 했다는 말)
 
-상위 레이어에서 하위 레이어로만 의존하고, 같은 레이어의 다른 슬라이스는 직접 참조하지 않음(App/Shared 제외). `npm run lint:architecture`로 확인 가능.
+상위 레이어에서 하위 레이어로만 의존하고, 같은 레이어의 다른 슬라이스는 직접 참조하지 않음(App/Shared 제외).  
+`npm run lint:architecture`로 확인 가능.
